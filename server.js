@@ -8,12 +8,13 @@ app.use(express.static(__dirname));
 app.use(express.urlencoded({ extended: true }));
 
 // PostgreSQL connection
+const { Pool } = require("pg");
+
 const pool = new Pool({
-    user: "postgres",
-    host: "localhost",
-    database: "alpha",
-    password: "18631475@Ss",
-    port: 5432
+  connectionString: "postgresql://neondb_owner:npg_WhUdG1JiET9y@ep-shiny-heart-azqevsxv.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require",
+  ssl: {
+    rejectUnauthorized: false,
+  },
 });
 
 
