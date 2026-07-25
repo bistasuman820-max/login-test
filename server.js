@@ -11,7 +11,7 @@ app.use(express.urlencoded({ extended: true }));
 const { Pool } = require("pg");
 
 const pool = new Pool({
-  connectionString: "postgresql://neondb_owner:npg_WhUdG1JiET9y@ep-shiny-heart-azqevsxv.c-3.ap-southeast-1.aws.neon.tech/neondb?sslmode=require",
+  connectionString: process.env.DATABASE_URL,
   ssl: {
     rejectUnauthorized: false,
   },
